@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Food Delivery Dashboard</title>
+
+    <link rel="stylesheet" href="general.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+
+  <body>
+    <div class="progress-container">
+      <div id="scrollProgress"></div>
+    </div>
+
+    <nav class="Navbar">
+      <img id="icon" src="chef-hat.svg" alt="Logo" />
+
+      <a class="Navbaritem" href="index.html">Home</a>
+
+      <a class="Navbaritem" href="index.html#About_app">About</a>
+
+      <a class="Navbaritem" href="index.html#all_items">Menu</a>
+
+      <a class="Navbaritem" href="dashboard.html">Dashboard</a>
+    </nav>
+
+    <h1 class="dashboard-title">Food Dashboard</h1>
+
+    <p class="dashboard-description">Manage your food items easily</p>
+
+    <!-- Add / Edit Form -->
+
+    <section class="dashboard-form">
+      <h2 id="formTitle">Add New Item</h2>
+
+      <form id="itemForm">
+        <input type="text" id="itemName" placeholder="Item Name" required />
+
+        <input
+          type="number"
+          id="itemPrice"
+          placeholder="Item Price"
+          min="0"
+          required
+        />
+
+        <input
+          type="text"
+          id="itemImage"
+          placeholder="Image file name"
+          required
+        />
+
+        <button type="submit" id="saveButton">Add Item</button>
+
+        <button type="button" id="cancelButton">Cancel</button>
+      </form>
+    </section>
+
+    <!-- Dashboard Table -->
+
+    <section class="table-container">
+      <h2>Food Items</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Item Name</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="itemsTable">
+          <!-- Data comes from API -->
+        </tbody>
+      </table>
+
+      <p id="loadingMessage">Loading items...</p>
+    </section>
+
+    <footer>
+      <p class="footeritems">
+        Food Delivery Dashboard
+        <br /><br />
+        Manage your products easily
+      </p>
+    </footer>
+
+    <button id="backToTop">↑</button>
+
+    <script src="ui.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,296 @@
+// API URL
+
+const API_URL = "http://localhost:3000/items";
+
+
+// HTML Elements
+
+const itemForm = document.getElementById("itemForm");
+
+const itemName = document.getElementById("itemName");
+
+const itemPrice = document.getElementById("itemPrice");
+
+const itemImage = document.getElementById("itemImage");
+
+const itemsTable = document.getElementById("itemsTable");
+
+const formTitle = document.getElementById("formTitle");
+
+const saveButton = document.getElementById("saveButton");
+
+const cancelButton = document.getElementById("cancelButton");
+
+const loadingMessage = document.getElementById("loadingMessage");
+
+
+// Current Editing ID
+
+let editingId = null;
+
+
+// 1. READ - Get Items from API
+
+async function getItems() {
+
+    loadingMessage.style.display = "block";
+
+    try {
+
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Failed to load items");
+        }
+
+        const items = await response.json();
+
+        displayItems(items);
+
+    } catch (error) {
+
+        console.log(error);
+
+        loadingMessage.textContent =
+            "Cannot connect to API. Check JSON Server.";
+
+    }
+
+}
+
+
+// Display Items in Table
+
+function displayItems(items) {
+
+    itemsTable.innerHTML = "";
+
+    loadingMessage.style.display = "none";
+
+    items.forEach(function(item) {
+
+        const row = document.createElement("tr");
+
+        const idCell = document.createElement("td");
+        idCell.textContent = item.id;
+
+        const imageCell = document.createElement("td");
+        const image = document.createElement("img");
+
+        image.src = item.image;
+        image.alt = item.name;
+
+        imageCell.appendChild(image);
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = item.name;
+
+        const priceCell = document.createElement("td");
+        priceCell.textContent = item.price + " EGP";
+
+        const actionsCell = document.createElement("td");
+
+        const editButton = document.createElement("button");
+
+        editButton.textContent = "Edit";
+        editButton.className = "edit-btn";
+
+        editButton.addEventListener("click", function() {
+            editItem(item);
+        });
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-btn";
+
+        deleteButton.addEventListener("click", function() {
+            deleteItem(item.id);
+        });
+
+        actionsCell.append(editButton, deleteButton);
+
+        row.append(
+            idCell,
+            imageCell,
+            nameCell,
+            priceCell,
+            actionsCell
+        );
+
+        itemsTable.appendChild(row);
+
+    });
+
+}
+
+
+// 2. CREATE / 3. UPDATE
+
+itemForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const itemData = {
+
+        name: itemName.value.trim(),
+
+        price: Number(itemPrice.value),
+
+        image: itemImage.value.trim()
+
+    };
+
+    if (
+        !itemData.name ||
+        !itemData.image ||
+        !Number.isFinite(itemData.price) ||
+        itemData.price < 0
+    ) {
+        alert("Please enter valid item information");
+        return;
+    }
+
+    try {
+
+        let response;
+
+        if (editingId === null) {
+
+            // CREATE - POST
+
+            response = await fetch(API_URL, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(itemData)
+
+            });
+
+        } else {
+
+            // UPDATE - PUT
+
+            response = await fetch(API_URL + "/" + editingId, {
+
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(itemData)
+
+            });
+
+        }
+
+        if (!response.ok) {
+            throw new Error("Operation failed");
+        }
+
+        resetForm();
+
+        getItems();
+
+    } catch (error) {
+
+        console.log(error);
+
+        alert("Something went wrong!");
+
+    }
+
+});
+// Edit Item
+
+function editItem(item) {
+
+    editingId = item.id;
+
+    itemName.value = item.name;
+
+    itemPrice.value = item.price;
+
+    itemImage.value = item.image;
+
+    formTitle.textContent = "Edit Item";
+
+    saveButton.textContent = "Update Item";
+
+    cancelButton.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// 4. DELETE
+
+async function deleteItem(id) {
+
+    const confirmation = confirm(
+        "Are you sure you want to delete this item?"
+    );
+
+    if (!confirmation) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(API_URL + "/" + id, {
+
+            method: "DELETE"
+
+        });
+
+        if (!response.ok) {
+            throw new Error("Delete failed");
+        }
+
+        getItems();
+
+    } catch (error) {
+
+        console.log(error);
+
+        alert("Could not delete item");
+
+    }
+
+}
+
+
+// Reset Form
+
+function resetForm() {
+
+    itemForm.reset();
+
+    editingId = null;
+
+    formTitle.textContent = "Add New Item";
+
+    saveButton.textContent = "Add Item";
+
+    cancelButton.style.display = "none";
+
+}
+
+
+// Cancel Editing
+
+cancelButton.addEventListener("click", resetForm);
+
+
+// Load Data When Page Opens
+
+getItems();

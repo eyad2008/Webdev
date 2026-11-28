@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "name": "Jaguar",
+      "price": 10,
+      "image": "jaguar.jpeg"
+    },
+    {
+      "id": "2",
+      "name": "Hohos",
+      "price": 10,
+      "image": "hohos.webp"
+    },
+    {
+      "name": "chips",
+      "price": 10,
+      "image": "chips.webp",
+      "id": "cwgzYJmSMq0"
+    },
+    {
+      "name": "fayrouz",
+      "price": 10,
+      "image": "fayrouz.webp",
+      "id": "uhrJt4305VU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
