@@ -21,6 +21,7 @@
     border-radius: 25px;
     text-align: center;
     color: white;
+    
 }
 
 .dashboard-form h2 {
@@ -32,7 +33,13 @@
     flex-direction: column;
     gap: 15px;
 }
-
+input{
+    width: 350px;
+    height: 50px;
+    border-radius: 34px;
+    padding: 0 20px;
+    border: none;
+}
 #itemForm input {
     width: 100%;
 }
