@@ -1,10 +1,5 @@
-
-<<<<<<< HEAD
-const API_URL = "https://6b0c0bcc4c1437f1e514af33.mockapi.io/food";
-=======
 // API URL
-const API_URL = "http://localhost:3000/items";
->>>>>>> 95b7f33a617c38dbf0cf942f3ddff21fbf423d2b
+const API_URL = "https://6b0c0bcc4c1437f1e514af34.mockapi.io/food";
 
 // HTML Elements
 const itemForm = document.getElementById("itemForm");
@@ -17,23 +12,20 @@ const saveButton = document.getElementById("saveButton");
 const cancelButton = document.getElementById("cancelButton");
 const loadingMessage = document.getElementById("loadingMessage");
 
-// Current Editing ID
+// Current Editing ID & Existing Image
 let editingId = null;
 let oldImage = "";
 
-// Convert Image to Base64
+// Convert selected image file to Base64 string
 function readImage(file) {
-    return new Promise(function(resolve, reject) {
+    return new Promise(function (resolve, reject) {
         const reader = new FileReader();
-
-        reader.onload = function() {
+        reader.onload = function () {
             resolve(reader.result);
         };
-
-        reader.onerror = function() {
-            reject(new Error("Could not read image"));
+        reader.onerror = function (error) {
+            reject(error);
         };
-
         reader.readAsDataURL(file);
     });
 }
@@ -50,28 +42,19 @@ async function getItems() {
         }
 
         const items = await response.json();
-
         displayItems(items);
-
     } catch (error) {
         console.log(error);
-        loadingMessage.textContent =
-<<<<<<< HEAD
-            "Cannot connect to API. Check MockAPI.";
-
-=======
-            "Cannot connect to API. Check JSON Server.";
->>>>>>> 95b7f33a617c38dbf0cf942f3ddff21fbf423d2b
+        loadingMessage.textContent = "Cannot connect to API. Check MockAPI.";
     }
 }
 
 // Display Items in Table
 function displayItems(items) {
     itemsTable.innerHTML = "";
-
     loadingMessage.style.display = "none";
 
-    items.forEach(function(item) {
+    items.forEach(function (item) {
         const row = document.createElement("tr");
 
         const idCell = document.createElement("td");
@@ -79,10 +62,8 @@ function displayItems(items) {
 
         const imageCell = document.createElement("td");
         const image = document.createElement("img");
-
         image.src = item.image;
         image.alt = item.name;
-
         imageCell.appendChild(image);
 
         const nameCell = document.createElement("td");
@@ -96,16 +77,14 @@ function displayItems(items) {
         const editButton = document.createElement("button");
         editButton.textContent = "Edit";
         editButton.className = "edit-btn";
-
-        editButton.addEventListener("click", function() {
+        editButton.addEventListener("click", function () {
             editItem(item);
         });
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
         deleteButton.className = "delete-btn";
-
-        deleteButton.addEventListener("click", function() {
+        deleteButton.addEventListener("click", function () {
             deleteItem(item.id);
         });
 
@@ -124,57 +103,35 @@ function displayItems(items) {
 }
 
 // 2. CREATE / 3. UPDATE
-itemForm.addEventListener("submit", async function(event) {
+itemForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const imageFile = itemImage.files[0];
-
-    const itemData = {
-        name: itemName.value.trim(),
-<<<<<<< HEAD
-
-        pricing: Number(itemPrice.value),
-
-        image: itemImage.value.trim()
-
-    };
+    const nameValue = itemName.value.trim();
+    const priceValue = Number(itemPrice.value);
 
     if (
-        !itemData.name ||
-        !itemData.image ||
-        !Number.isFinite(itemData.pricing) ||
-        itemData.pricing < 0
+        !nameValue ||
+        !Number.isFinite(priceValue) ||
+        priceValue < 0 ||
+        (editingId === null && !imageFile)
     ) {
-=======
-        price: Number(itemPrice.value),
-        image: oldImage
-    };
-
-    if (!itemData.name ||
-        !Number.isFinite(itemData.price) ||
-        itemData.price < 0) {
-
->>>>>>> 95b7f33a617c38dbf0cf942f3ddff21fbf423d2b
-        alert("Please enter valid item information");
+        alert("Please enter valid item information and select an image");
         return;
     }
 
     try {
-        // Read new image if selected
-        if (imageFile) {
-            itemData.image = await readImage(imageFile);
-        }
+        const imageData = imageFile ? await readImage(imageFile) : oldImage;
 
-        // Image is required only when adding a new item
-        if (editingId === null && !imageFile) {
-            alert("Please select an image");
-            return;
-        }
+        const itemData = {
+            name: nameValue,
+            pricing: priceValue,
+            image: imageData
+        };
 
         let response;
 
         if (editingId === null) {
-
             // CREATE - POST
             response = await fetch(API_URL, {
                 method: "POST",
@@ -183,9 +140,7 @@ itemForm.addEventListener("submit", async function(event) {
                 },
                 body: JSON.stringify(itemData)
             });
-
         } else {
-
             // UPDATE - PUT
             response = await fetch(API_URL + "/" + editingId, {
                 method: "PUT",
@@ -202,7 +157,6 @@ itemForm.addEventListener("submit", async function(event) {
 
         resetForm();
         getItems();
-
     } catch (error) {
         console.log(error);
         alert("Something went wrong!");
@@ -214,22 +168,14 @@ function editItem(item) {
     editingId = item.id;
 
     itemName.value = item.name;
-<<<<<<< HEAD
-
     itemPrice.value = item.pricing;
-=======
-    itemPrice.value = item.price;
->>>>>>> 95b7f33a617c38dbf0cf942f3ddff21fbf423d2b
 
-    // Keep old image
+    // Keep old image if no new file is chosen
     oldImage = item.image;
-
-    // File input must remain empty
     itemImage.value = "";
 
     formTitle.textContent = "Edit Item";
     saveButton.textContent = "Update Item";
-
     cancelButton.style.display = "block";
 
     window.scrollTo({
@@ -240,9 +186,7 @@ function editItem(item) {
 
 // 4. DELETE
 async function deleteItem(id) {
-    const confirmation = confirm(
-        "Are you sure you want to delete this item?"
-    );
+    const confirmation = confirm("Are you sure you want to delete this item?");
 
     if (!confirmation) {
         return;
@@ -258,7 +202,6 @@ async function deleteItem(id) {
         }
 
         getItems();
-
     } catch (error) {
         console.log(error);
         alert("Could not delete item");
@@ -267,30 +210,16 @@ async function deleteItem(id) {
 
 // Reset Form
 function resetForm() {
-
     itemForm.reset();
-
     editingId = null;
     oldImage = "";
-
     formTitle.textContent = "Add New Item";
-
     saveButton.textContent = "Add Item";
-
+    cancelButton.style.display = "none";
 }
 
 // Cancel Editing
-cancelButton.addEventListener("click", function() {
-
-    resetForm();
-
-    cancelButton.style.display = "none";
-
-});
+cancelButton.addEventListener("click", resetForm);
 
 // Load Data When Page Opens
-<<<<<<< HEAD
-
-=======
->>>>>>> 95b7f33a617c38dbf0cf942f3ddff21fbf423d2b
 getItems();
