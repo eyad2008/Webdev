@@ -1,5 +1,5 @@
 // API URL
-const API_URL = "https://6b0c0bcc4c1437f1e514af34.mockapi.io/food";
+const API_URL = "https://6b0c0bcc4c1437f1e514af33.mockapi.io/food";
 
 // HTML Elements
 const itemForm = document.getElementById("itemForm");
