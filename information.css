@@ -20,7 +20,13 @@
     background-color: rgb(26, 19, 7);
     border-radius: 32px;
     width: 500px; 
-    margin: 0 auto;
+    margin: auto auto;
+}
+.sign{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
 }
 .contactinput {
     display: flex;
@@ -74,10 +80,15 @@ input{
     .contactusform,
     .contactformlabel {
         width: 85%;
+        max-width: 500px;
         margin-left: auto;
         margin-right: auto;
     }
 
+    .sign {
+        flex-direction: column;
+        align-items: center;
+    }
     .contactinput {
         padding: 30px 40px;
     }
@@ -122,5 +133,34 @@ input{
         justify-content: center;
         padding: 15px 0;
         gap: 20px;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 32px;
+    }
+
+    .Aboutapp {
+        font-size: 14px;
+        line-height: 26px;
+        width: 92%;
+    }
+
+    .contactusform {
+        width: 92%;
+        padding: 15px;
+        border-radius: 20px;
+    }
+
+    .contactformlabel {
+        font-size: 22px;
+        width: 100%;
+    }
+
+    input {
+        height: 42px;
+        font-size: 14px;
     }
 }

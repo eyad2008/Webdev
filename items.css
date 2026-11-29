@@ -66,3 +66,20 @@
         max-width: 300px;
     }
 }
+
+@media (max-width: 480px) {
+    .oneitem {
+        height: auto;
+        padding: 20px 15px;
+        gap: 15px;
+    }
+
+    .itemname {
+        font-size: 26px;
+    }
+
+    .itemimage {
+        width: 160px;
+        height: 160px;
+    }
+}

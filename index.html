@@ -19,8 +19,22 @@
         <a class="Navbaritem" href="#all_items">Menu</a>
         <a class="Navbaritem" href="dashboard.html">Dashboard</a>
     </nav>
-    <p id="contactus_form" class="contactformlabel"> Registration </p>
+    <div class="sign">
     <form  class="contactusform">
+        <p class="contactformlabel"> Sign in </p>
+        <div class="contactinput">
+        Enter your email
+        <input type="email" placeholder="ex: email@example.com">
+        Enter your password
+        <input type="password" placeholder="password">
+        </div>
+        <div class="contactbuttons">
+        <input class="contactbutton" value="Submit" type="submit" >
+        <input class="contactbutton" type="reset" value="Reset">
+        </div>
+    </form>    
+    <form  class="contactusform">
+        <p id="contactus_form" class="contactformlabel"> Sign up </p>
         <div class="contactinput">
         Enter your name 
         <input type="text" placeholder="your name">
@@ -36,6 +50,7 @@
         <input class="contactbutton" type="reset" value="Reset">
         </div>
     </form>
+    </div>
     <h1 id="About_app" class="title">About</h1>
     <span class="Aboutapp">
         A food delivery website allows users to order their favorite food online. 
