@@ -17,18 +17,43 @@ let editingId = null;
 let oldImage = "";
 
 // Convert selected image file to Base64 string
+// Resize and compress image file to a small Base64 JPEG so MockAPI accepts it
 function readImage(file) {
     return new Promise(function (resolve, reject) {
         const reader = new FileReader();
+
         reader.onload = function () {
-            resolve(reader.result);
+            const img = new Image();
+
+            img.onload = function () {
+                const canvas = document.createElement("canvas");
+                const maxWidth = 150;
+                const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                resolve(canvas.toDataURL("image/jpeg", 0.6));
+            };
+
+            img.onerror = function (error) {
+                reject(error);
+            };
+
+            img.src = reader.result;
         };
+
         reader.onerror = function (error) {
             reject(error);
         };
+
         reader.readAsDataURL(file);
     });
 }
+
 
 // 1. READ - Get Items from API
 async function getItems() {
