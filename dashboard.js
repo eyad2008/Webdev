@@ -1,6 +1,6 @@
 // API URL
 
-const API_URL = "http://localhost:3000/items";
+const API_URL = "https://6b0c0bcc4c1437f1e514af33.mockapi.io/food";
 
 
 // HTML Elements
@@ -52,7 +52,7 @@ async function getItems() {
         console.log(error);
 
         loadingMessage.textContent =
-            "Cannot connect to API. Check JSON Server.";
+            "Cannot connect to API. Check MockAPI.";
 
     }
 
@@ -86,7 +86,7 @@ function displayItems(items) {
         nameCell.textContent = item.name;
 
         const priceCell = document.createElement("td");
-        priceCell.textContent = item.price + " EGP";
+        priceCell.textContent = item.pricing + " EGP";
 
         const actionsCell = document.createElement("td");
 
@@ -135,7 +135,7 @@ itemForm.addEventListener("submit", async function(event) {
 
         name: itemName.value.trim(),
 
-        price: Number(itemPrice.value),
+        pricing: Number(itemPrice.value),
 
         image: itemImage.value.trim()
 
@@ -144,8 +144,8 @@ itemForm.addEventListener("submit", async function(event) {
     if (
         !itemData.name ||
         !itemData.image ||
-        !Number.isFinite(itemData.price) ||
-        itemData.price < 0
+        !Number.isFinite(itemData.pricing) ||
+        itemData.pricing < 0
     ) {
         alert("Please enter valid item information");
         return;
@@ -214,7 +214,7 @@ function editItem(item) {
 
     itemName.value = item.name;
 
-    itemPrice.value = item.price;
+    itemPrice.value = item.pricing;
 
     itemImage.value = item.image;
 
