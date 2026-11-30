@@ -1,0 +1,74 @@
+.cart-title {
+    text-align: center;
+    font-size: 55px;
+    color: rgb(58, 49, 23);
+    margin-top: 30px;
+}
+
+/* Table */
+.table-container {
+    width: 90%;
+    margin: 30px auto 60px;
+    overflow-x: auto;
+}
+
+.table-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: rgb(214, 178, 130);
+    text-align: center;
+}
+
+th {
+    background-color: rgb(58, 49, 23);
+    color: white;
+    padding: 18px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid rgb(120, 100, 70);
+}
+
+td img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.delete-btn {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 4px;
+    background-color: rgb(150, 55, 40);
+    color: white;
+}
+
+#loadingMessage {
+    text-align: center;
+    margin: 20px;
+}
+
+@media (max-width: 768px) {
+
+    .cart-title {
+        font-size: 35px;
+    }
+
+    .table-container {
+        width: 95%;
+    }
+
+    table {
+        min-width: 650px;
+    }
+}

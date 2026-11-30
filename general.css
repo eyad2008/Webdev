@@ -21,7 +21,15 @@ body{
     top: 0px;
     z-index: 100;
     background-color: rgb(58, 49, 23);
+    transition: all 0.3s ease;
 
+}
+/* Navbar Scroll Effect */
+
+.Navbar.scrolled {
+    background-color: rgb(35, 28, 12);
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 .Navbaritem{
     text-decoration: none;
@@ -47,6 +55,18 @@ body{
 }
 #Navbarbutton:hover{
     box-shadow:0 8px 16px 0 rgba(128, 128, 128, 0.651);
+}
+
+#cart{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    text-align: center;
+    background-color: rgb(114, 82, 41);
+    width: 90px;
+    gap: 15px;
+    border-radius: 32px;
+    height: 35px;
 }
 
 #icon{
@@ -117,20 +137,6 @@ footer{
     width: 0%;
     background-color: rgb(214, 178, 130);
 }
-
-
-/* Navbar Scroll Effect */
-
-.Navbar {
-    transition: all 0.3s ease;
-}
-
-.Navbar.scrolled {
-    background-color: rgb(35, 28, 12);
-    padding: 20px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-}
-
 
 /* Back To Top */
 

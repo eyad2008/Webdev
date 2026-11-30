@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>food cart</title>
+    <link rel="stylesheet" href="general.css" />
+    <link rel="stylesheet" href="cart.css" />
+  </head>
+
+  <body>
+    <div class="progress-container">
+      <div id="scrollProgress"></div>
+    </div>
+
+    <nav class="Navbar">
+      <img id="icon" src="chef-hat.svg" alt="Logo" />
+
+      <a class="Navbaritem" href="index.html">Home</a>
+
+      <a class="Navbaritem" href="index.html#About_app">About</a>
+
+      <a class="Navbaritem" href="index.html#all_items">Menu</a>
+
+      <a class="Navbaritem" href="dashboard.html">Dashboard</a>
+
+      <a id="cart" class="Navbaritem" href="cart.html"> <span> cart </span><img src="shopping-basket.svg" alt="shopping-basket"></a>
+    </nav>
+
+    <h1 class="cart-title">Your Cart</h1>
+
+    <!-- cart Table -->
+    <section class="table-container">
+      <h2>Food Items</h2>
+      <table>
+        <thead>
+          <tr> 
+            <th>Item Name</th>
+            <th>Image</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="itemsTable">
+          <!-- Data comes from API -->
+        </tbody>
+      </table>
+      <p id="loadingMessage">Loading items...</p>
+    </section>
+
+    <footer>
+      <p class="footeritems">
+        Food Delivery Cart
+        <br><br>
+        Manage your Cart easily
+      </p>
+    </footer>
+
+    <button id="backToTop">↑</button>
+
+    <script src="cart.js"></script>
+  </body>
+</html>
