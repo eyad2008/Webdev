@@ -10,7 +10,7 @@ window.addEventListener("scroll", function () {
 
     let progress = (scrollTop / scrollHeight) * 100;
 
-    document.getElementById("scrollProgress").style.width =
+    document.getElementById("scrollprogress").style.width =
         progress + "%";
 
 });

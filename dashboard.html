@@ -1,45 +1,47 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Food Delivery Dashboard</title>
 
-    <link rel="stylesheet" href="general.css" />
-    <link rel="stylesheet" href="dashboard.css" />
-  </head>
+  <link rel="stylesheet" href="general.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
 
-  <body>
-    <div class="progress-container">
-      <div id="scrollProgress"></div>
-    </div>
+<body>
+  <div class="progress-container">
+    <div id="scrollprogress"></div>
+  </div>
 
-    <nav class="Navbar">
-      <img id="icon" src="chef-hat.svg" alt="Logo" />
+  <nav class="Navbar">
+    <img id="icon" src="chef-hat.svg" alt="Logo" ><img/>
 
-      <a class="Navbaritem" href="index.html">Home</a>
+    <a class="Navbaritem" href="index.html">Home</a>
 
-      <a class="Navbaritem" href="index.html#About_app">About</a>
+    <a class="Navbaritem" href="index.html#About_app">About</a>
 
-      <a class="Navbaritem" href="index.html#all_items">Menu</a>
+    <a class="Navbaritem" href="index.html#all_items">Menu</a>
 
-      <a class="Navbaritem" href="dashboard.html">Dashboard</a>
-    </nav>
+    <a class="Navbaritem" href="dashboard.html">Dashboard</a>
 
-    <h1 class="dashboard-title">Food Dashboard</h1>
+    <a id="cart" class="Navbaritem" href="cart.html"> <span> cart </span><img src="shopping-basket.svg" alt="shopping-basket"></a>
+  </nav>
 
-    <p class="dashboard-description">Manage your food items easily</p>
+  <h1 class="dashboard-title">Food Dashboard</h1>
+
+  <p class="dashboard-description">Manage your food items easily</p>
 
     <!-- Add / Edit Form -->
 
-    <section class="dashboard-form">
-      <h2 id="formTitle">Add New Item</h2>
+  <section class="dashboard-form">
+    <h2 id="formTitle">Add New Item</h2>
 
-      <form id="itemForm">
-        <input type="text" id="itemName" placeholder="Item Name" required />
+    <form id="itemForm">
+      <input type="text" id="itemName" placeholder="Item Name" required />
 
-        <input
+      <input
           type="number"
           id="itemPrice"
           placeholder="Item Price"
@@ -47,53 +49,53 @@
           required
         />
         Select an image
-        <input
+      <input
          type="file" 
          id="itemImage" 
          accept="image/*" 
          />
 
-        <button type="submit" id="saveButton">Add Item</button>
+      <button type="submit" id="saveButton">Add Item</button>
 
-        <button type="button" id="cancelButton">Cancel</button>
-      </form>
-    </section>
+      <button type="button" id="cancelButton">Cancel</button>
+    </form>
+  </section>
 
     <!-- Dashboard Table -->
 
-    <section class="table-container">
-      <h2>Food Items</h2>
+  <section class="table-container">
+    <h2>Food Items</h2>
 
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Image</th>
-            <th>Item Name</th>
-            <th>Price</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Image</th>
+          <th>Item Name</th>
+          <th>Price</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
 
-        <tbody id="itemsTable">
-          <!-- Data comes from API -->
-        </tbody>
-      </table>
+      <tbody id="itemsTable">
+        <!-- Data comes from API -->
+      </tbody>
+    </table>
 
-      <p id="loadingMessage">Loading items...</p>
-    </section>
+    <p id="loadingMessage">Loading items...</p>
+  </section>
 
-    <footer>
-      <p class="footeritems">
-        Food Delivery Dashboard
-        <br /><br />
-        Manage your products easily
-      </p>
-    </footer>
+  <footer>
+    <p class="footeritems">
+      Food Delivery Dashboard
+      <br /><br />
+      Manage your products easily
+    </p>
+  </footer>
 
-    <button id="backToTop">↑</button>
+  <button id="backToTop">↑</button>
 
-    <script src="ui.js"></script>
-    <script src="dashboard.js"></script>
-  </body>
+  <script src="ui.js"></script>
+  <script src="dashboard.js"></script>
+</body>
 </html>
