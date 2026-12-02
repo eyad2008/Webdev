@@ -18,7 +18,10 @@
         <a class="Navbaritem" href="#About_app">About</a>
         <a class="Navbaritem" href="#all_items">Menu</a>
         <a class="Navbaritem" href="dashboard.html">Dashboard</a>
-        <a id="cart" class="Navbaritem" href="cart.html"> <span> cart </span><img src="shopping-basket.svg" alt="shopping-basket"></a>
+        <a id="cart" class="Navbaritem" href="cart.html">
+    <span>Cart (<b id="cartCount">0</b>)</span>
+    <img src="shopping-basket.svg" alt="shopping-basket">
+</a>
     </nav>
     <div class="sign">
     <form  class="contactusform">
@@ -57,44 +60,7 @@
         A food delivery website allows users to order their favorite food online. 
         <br>It provides a simple and user-friendly interface where customers can browse different food, view menus, select food, and add them to their shopping cart.
     </span>
-    <div id="all_items" class="allitems">
-        <div class="oneitem">
-            <p class="itemname"><b>Jaguar</b></p>
-            <img class="itemimage" src="jaguar.jpeg" alt="item image"> 
-            <p class="itemprice">10EGP</p>
-            <button class="buyitem">Add to cart</button>
-        </div>
-        <div class="oneitem">
-            <p class="itemname"><b>Hohos</b></p>
-            <img class="itemimage" src="hohos.webp" alt="item image"> 
-            <p class="itemprice">10EGP</p>
-            <button class="buyitem">Add to cart</button>
-        </div>
-        <div class="oneitem">
-            <p class="itemname"><b>Fayrouz</b></p>
-            <img class="itemimage" src="fayrouz.webp" alt="item image"> 
-            <p class="itemprice">15EGP</p>
-            <button class="buyitem">Add to cart</button>
-        </div>
-        <div class="oneitem">
-            <p class="itemname"><b>Indomie</b></p>
-            <img class="itemimage" src="indomie.jpe" alt="item image"> 
-            <p class="itemprice">10EGP</p>
-            <button class="buyitem">Add to cart</button>
-        </div>
-        <div class="oneitem">
-            <p class="itemname"><b>Beyti Juice</b></p>
-            <img class="itemimage" src="Beyti Juice.avif" alt="item image"> 
-            <p class="itemprice">15EGP</p>
-            <button class="buyitem">Add to cart</button>
-        </div>
-        <div class="oneitem">
-            <p class="itemname"><b>Halley</b></p>
-            <img class="itemimage" src="Halley.jpe" alt="item image"> 
-            <p class="itemprice">20EGP</p>
-            <button class="buyitem">Add to cart</button>
-        </div>
-    </div>
+   <div id="all_items" class="allitems"></div>
     <footer>
         <p class="footeritems">Contact information
         <br><br>
@@ -115,6 +81,7 @@
         </p>
     </footer>
     <button id="backToTop">↑</button>
-    <script src="ui.js"></script>
+    <script src="menu.js"></script>
+<script src="ui.js"></script>
 </body>
 </html>
