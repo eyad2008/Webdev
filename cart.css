@@ -56,7 +56,44 @@ td img {
     text-align: center;
     margin: 20px;
 }
+#checkContainer{
+    text-align: center; 
+    margin-bottom: 50px;
+}
+#buyNowBtn{
+    display: none; 
+    padding: 12px 25px; 
+    font-size: 18px; 
+    background-color: rgb(58, 49, 23); 
+    color: white; 
+    border: none; 
+    border-radius: 32px; 
+    cursor: pointer;
+}
+#orderForm{
+    display: none; 
+    margin: 20px auto; 
+    width: 320px; 
+    background-color: rgb(214, 178, 130); 
+    padding: 20px; 
+    border-radius: 15px;
+}
 
+#orderPhone{
+    width: 100%; 
+    padding: 10px; 
+    margin: 12px 0; 
+    border-radius: 8px; 
+    border: none;
+}
+.ConfirmOrder{
+    padding: 10px 20px; 
+    background-color: rgb(95, 125, 70); 
+    color: white; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer;
+}
 @media (max-width: 768px) {
 
     .cart-title {
@@ -69,5 +106,44 @@ td img {
 
     table {
         min-width: 650px;
+    }
+}
+@media (max-width: 1024px) {
+    .table-container {
+        width: 92%;
+    }
+}
+@media (max-width: 480px) {
+    .cart-title {
+        font-size: 28px;
+    }
+
+    .table-container h2 {
+        font-size: 22px;
+    }
+
+    th, td {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    td img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .delete-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    #buyNowBtn {
+        width: 90%;
+        font-size: 16px;
+    }
+
+    #orderForm {
+        width: 92%;
+        padding: 15px;
     }
 }

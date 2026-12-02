@@ -18,6 +18,13 @@ async function displayCart() {
     itemsTable.innerHTML = "";
     loadingMessage.style.display = "none";
 
+    if (cart.length > 0) {
+        buyNowBtn.style.display = "inline-block";
+    } else {
+        buyNowBtn.style.display = "none";
+        orderForm.style.display = "none";
+    }
+
     cart.forEach((item, index) => {
         const row = document.createElement("tr");
 
@@ -31,7 +38,10 @@ async function displayCart() {
         imageCell.appendChild(image);
 
         const price = document.createElement("td");
-        price.textContent = item.pricing + " EGP";
+        price.textContent = item.pricing + "*" + (item.quantity || 1) + " = " + (item.pricing * (item.quantity || 1)) + " EGP";
+
+        const count = document.createElement("td");
+        count.textContent = item.quantity || 1;
 
         const actions = document.createElement("td");
         const deleteButton = document.createElement("button");
@@ -57,10 +67,41 @@ async function displayCart() {
         });
 
         actions.appendChild(deleteButton);
-
-        row.append(name, imageCell, price, actions);
+        row.append(name, imageCell, price, count, actions);
         itemsTable.appendChild(row);
     });
 }
+const buyNowBtn = document.getElementById("buyNowBtn");
+const orderForm = document.getElementById("orderForm");
+const orderPhone = document.getElementById("orderPhone");
+// Show the phone number form 
+buyNowBtn.addEventListener("click", () => {
+    orderForm.style.display = "block";
+});
+
+orderForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const phone = orderPhone.value.trim();
+    if (!phone) return;
+
+    const userId = localStorage.getItem("bugsShotUserId");
+    const response = await fetch("https://6b0c0bcc4c1437f1e514af33.mockapi.io/users/" + userId);
+    const user = await response.json();
+
+    // Empty the cart
+    user.cart = [];
+
+    await fetch("https://6b0c0bcc4c1437f1e514af33.mockapi.io/users/" + userId, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(user)
+    });
+
+    alert("Order finished");
+    orderForm.reset();
+    orderForm.style.display = "none";
+    displayCart();
+});
 
 displayCart();

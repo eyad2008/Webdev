@@ -120,10 +120,16 @@ td img {
     margin: 20px;
 }
 
-/* Responsive */
+@media (max-width: 1024px) {
+    .dashboard-form {
+        width: 70%;
+    }
 
+    .table-container {
+        width: 92%;
+    }
+}
 @media (max-width: 768px) {
-
     .dashboard-title {
         font-size: 35px;
     }
@@ -134,9 +140,47 @@ td img {
 
     .table-container {
         width: 95%;
+        overflow-x: auto;
     }
 
     table {
         min-width: 650px;
+    }
+}
+@media (max-width: 480px) {
+    .dashboard-title {
+        font-size: 28px;
+    }
+
+    .dashboard-description {
+        font-size: 16px;
+        padding: 0 15px;
+    }
+
+    .dashboard-form {
+        width: 92%;
+        padding: 20px 15px;
+        border-radius: 18px;
+    }
+
+    #itemForm input {
+        height: 42px;
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    td img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        padding: 6px 10px;
+        font-size: 13px;
     }
 }

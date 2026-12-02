@@ -89,37 +89,6 @@ footer{
     width: 30px;
 }
 
-@media (max-width: 1024px) {
-    .Navbar {
-        gap: 25px;
-        padding: 20px;
-        flex-wrap: wrap;
-    }
-
-    #icon {
-        width: 100px;
-        height: 45px;
-    }
-
-    footer {
-        gap: 50px;
-        padding: 30px 20px;
-    }
-}
-
-@media (max-width: 768px) {
-    .Navbar {
-        flex-direction: column;
-        gap: 15px;
-        position: static;
-    }
-
-    footer {
-        flex-direction: column;
-        text-align: center;
-        gap: 25px;
-    }
-}
 /* Scroll Progress Bar */
 
 .progress-container {
@@ -178,4 +147,68 @@ footer{
 
 ::-webkit-scrollbar-thumb:hover {
     background-color: rgb(102, 78, 42);
+}
+
+@media (max-width: 1024px) {
+    .Navbar {
+        gap: 25px;
+        padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    #icon {
+        width: 100px;
+        height: 45px;
+    }
+
+    footer {
+        gap: 50px;
+        padding: 30px 20px;
+    }
+}
+@media (max-width: 480px) {
+    body {
+        gap: 20px;
+    }
+
+    .Navbar {
+        padding: 15px 10px;
+        gap: 12px;
+    }
+
+    #icon {
+        width: 85px;
+        height: 38px;
+    }
+
+    .Navbaritem {
+        font-size: 15px;
+    }
+
+    footer {
+        padding: 25px 15px;
+        gap: 15px;
+        font-size: 14px;
+    }
+
+    #backToTop {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        bottom: 15px;
+        right: 15px;
+    }
+}
+@media (max-width: 768px) {
+    .Navbar {
+        flex-direction: column;
+        gap: 15px;
+        position: static;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
 }
