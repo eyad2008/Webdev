@@ -24,7 +24,6 @@ if (signUpForm) {
     signUpPhone = signUpForm.querySelector('input[type="tel"]');
 }
 
-const cartLink = document.getElementById("cart");
 const cartCountEl = document.getElementById("cartCount");
 const menuContainer = document.getElementById("all_items");
 
@@ -303,108 +302,6 @@ if (menuContainer) {
             console.log(error);
             alert("Failed to save item to your cart.");
         }
-    });
-}
-
-// Open user cart modal
-function openCartModal() {
-    if (!currentUser) {
-        alert("Please sign in or sign up first to view your saved cart.");
-        if (signContainer) {
-            signContainer.scrollIntoView({ behavior: "smooth" });
-        }
-        return;
-    }
-
-    const oldModal = document.getElementById("userCartModal");
-    if (oldModal) {
-        oldModal.remove();
-    }
-
-    const modal = document.createElement("div");
-    modal.id = "userCartModal";
-    modal.style.position = "fixed";
-    modal.style.inset = "0";
-    modal.style.background = "rgba(0,0,0,0.65)";
-    modal.style.display = "flex";
-    modal.style.alignItems = "center";
-    modal.style.justifyContent = "center";
-    modal.style.zIndex = "9999";
-
-    const cart = currentUser.cart || [];
-    let total = 0;
-    let rowsHTML = "";
-
-    if (cart.length === 0) {
-        rowsHTML = "<p>Your cart is empty.</p>";
-    } else {
-        for (let i = 0; i < cart.length; i++) {
-            const qty = cart[i].quantity || 1;
-            const linePrice = cart[i].pricing * qty;
-            total += linePrice;
-
-            rowsHTML +=
-                '<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #ddd;">' +
-                '<span>' + cart[i].name + ' (x' + qty + ') - ' + linePrice + ' EGP</span>' +
-                '<button type="button" data-index="' + i + '" class="remove-cart-item" style="padding:3px 8px; cursor:pointer;">Remove</button>' +
-                '</div>';
-        }
-    }
-
-    let clearBtnHTML = "";
-    if (cart.length > 0) {
-        clearBtnHTML = '<button type="button" id="clearUserCartBtn" style="padding:6px 12px; cursor:pointer;">Clear Cart</button>';
-    }
-
-    modal.innerHTML =
-        '<div style="background:#fff; color:#222; padding:20px; border-radius:10px; width:90%; max-width:420px;">' +
-        '<h3 style="margin-top:0;">' + currentUser.name + '\'s Cart</h3>' +
-        '<div>' + rowsHTML + '</div>' +
-        '<p style="font-weight:bold; margin-top:12px;">Total: ' + total + ' EGP</p>' +
-        '<div style="display:flex; justify-content:flex-end; gap:8px;">' +
-        clearBtnHTML +
-        '<button type="button" id="closeUserCartBtn" style="padding:6px 12px; cursor:pointer;">Close</button>' +
-        '</div>' +
-        '</div>';
-
-    document.body.appendChild(modal);
-
-    const closeBtn = document.getElementById("closeUserCartBtn");
-    if (closeBtn) {
-        closeBtn.addEventListener("click", function () {
-            modal.remove();
-        });
-    }
-
-    const clearBtn = document.getElementById("clearUserCartBtn");
-    if (clearBtn) {
-        clearBtn.addEventListener("click", async function () {
-            await syncCartToAPI([]);
-            modal.remove();
-        });
-    }
-
-    const removeButtons = modal.querySelectorAll(".remove-cart-item");
-    removeButtons.forEach(function (btn) {
-        btn.addEventListener("click", async function () {
-            const idx = Number(btn.getAttribute("data-index"));
-            const updatedCart = [];
-            for (let i = 0; i < currentUser.cart.length; i++) {
-                if (i !== idx) {
-                    updatedCart.push(currentUser.cart[i]);
-                }
-            }
-            await syncCartToAPI(updatedCart);
-            openCartModal();
-        });
-    });
-}
-
-// Show MockAPI cart modal when clicking navbar Cart link
-if (cartLink) {
-    cartLink.addEventListener("click", function (event) {
-        event.preventDefault();
-        openCartModal();
     });
 }
 
