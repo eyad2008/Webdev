@@ -1,4 +1,4 @@
-const API_URL = "https://6b0c0bcc4c1437f1e514af34.mockapi.io/food";
+const API_URL = "https://6b0c0bcc4c1437f1e514af33.mockapi.io/food";
 const allItemsContainer = document.getElementById("all_items");
 
 // Load menu items from API

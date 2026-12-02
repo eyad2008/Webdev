@@ -1,4 +1,4 @@
-const USERS_API_URL = "https://6b0c0bcc4c1437f1e514af34.mockapi.io/users";
+const USERS_API_URL = "https://6b0c0bcc4c1437f1e514af33.mockapi.io/users";
 const STORAGE_USER_ID_KEY = "bugsShotUserId";
 
 const registrationForm = document.querySelector(".contactusform");
