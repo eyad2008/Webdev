@@ -1,7 +1,7 @@
 const USERS_API_URL = "https://6b0c0bcc4c1437f1e514af33.mockapi.io/users";
 const STORAGE_USER_ID_KEY = "bugsShotUserId";
 
-const registrationForm = document.querySelector(".contactusform");
+const registrationForm = document.querySelector(".contactusform") || document.querySelector("form");
 let nameInput = null;
 let emailInput = null;
 let passwordInput = null;
@@ -11,7 +11,7 @@ if (registrationForm) {
     nameInput = registrationForm.querySelector('input[type="text"]');
     emailInput = registrationForm.querySelector('input[type="email"]');
     passwordInput = registrationForm.querySelector('input[type="password"]');
-    phoneInput = registrationForm.querySelector('input[type="tel"]');
+    phoneInput = registrationForm.querySelector('input[type="tel"], input[type="number"]');
 }
 
 const cartButton = document.getElementById("Navbarbutton");
@@ -53,6 +53,10 @@ function applyUserToUI(user) {
     currentUser = user;
 
     if (!user) {
+        if (nameInput) nameInput.value = "";
+        if (emailInput) emailInput.value = "";
+        if (passwordInput) passwordInput.value = "";
+        if (phoneInput) phoneInput.value = "";
         authStatusBox.innerHTML = "";
         updateCartCount();
         return;
@@ -72,7 +76,7 @@ function applyUserToUI(user) {
         logoutBtn.addEventListener("click", function () {
             localStorage.removeItem(STORAGE_USER_ID_KEY);
             currentUser = null;
-            if (registrationForm) {
+            if (registrationForm && registrationForm.tagName === "FORM") {
                 registrationForm.reset();
             }
             applyUserToUI(null);
@@ -103,71 +107,80 @@ async function restoreSavedUser() {
 }
 
 // Register new user or load existing user
-if (registrationForm) {
-    registrationForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
+async function handleRegistration(event) {
+    event.preventDefault();
 
-        const name = nameInput ? nameInput.value.trim() : "";
-        const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
-        const password = passwordInput ? passwordInput.value.trim() : "";
-        const phone = phoneInput ? phoneInput.value.trim() : "";
+    const name = nameInput ? nameInput.value.trim() : "";
+    const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
+    const password = passwordInput ? passwordInput.value.trim() : "";
+    const phone = phoneInput ? phoneInput.value.trim() : "";
 
-        if (!name || !email || !password || !phone) {
-            alert("Please fill in all registration fields.");
+    if (!name || !email || !password || !phone) {
+        alert("Please fill in all registration fields.");
+        return;
+    }
+
+    try {
+        const res = await fetch(USERS_API_URL);
+        if (!res.ok) {
+            throw new Error("Failed to check users");
+        }
+        const users = await res.json();
+
+        let existingUser = null;
+        for (let i = 0; i < users.length; i++) {
+            if ((users[i].email || "").toLowerCase() === email) {
+                existingUser = users[i];
+                break;
+            }
+        }
+
+        if (existingUser) {
+            if (existingUser.password !== password) {
+                alert("This email is already registered with a different password.");
+                return;
+            }
+            localStorage.setItem(STORAGE_USER_ID_KEY, existingUser.id);
+            applyUserToUI(existingUser);
+            alert("Welcome back, " + existingUser.name + "!");
             return;
         }
 
-        try {
-            const res = await fetch(USERS_API_URL);
-            if (!res.ok) {
-                throw new Error("Failed to check users");
-            }
-            const users = await res.json();
+        const createRes = await fetch(USERS_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                password: password,
+                phone: phone,
+                cart: []
+            })
+        });
 
-            let existingUser = null;
-            for (let i = 0; i < users.length; i++) {
-                if ((users[i].email || "").toLowerCase() === email) {
-                    existingUser = users[i];
-                    break;
-                }
-            }
-
-            if (existingUser) {
-                if (existingUser.password !== password) {
-                    alert("This email is already registered with a different password.");
-                    return;
-                }
-                localStorage.setItem(STORAGE_USER_ID_KEY, existingUser.id);
-                applyUserToUI(existingUser);
-                alert("Welcome back, " + existingUser.name + "!");
-                return;
-            }
-
-            const createRes = await fetch(USERS_API_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    name: name,
-                    email: email,
-                    password: password,
-                    phone: phone,
-                    cart: []
-                })
-            });
-
-            if (!createRes.ok) {
-                throw new Error("Failed to register user");
-            }
-            const newUser = await createRes.json();
-
-            localStorage.setItem(STORAGE_USER_ID_KEY, newUser.id);
-            applyUserToUI(newUser);
-            alert("Registration saved!");
-        } catch (error) {
-            console.log(error);
-            alert("Could not save user data. Check MockAPI.");
+        if (!createRes.ok) {
+            throw new Error("Failed to register user");
         }
-    });
+        const newUser = await createRes.json();
+
+        localStorage.setItem(STORAGE_USER_ID_KEY, newUser.id);
+        applyUserToUI(newUser);
+        alert("Registration saved!");
+    } catch (error) {
+        console.log(error);
+        alert("Could not save user data. Check MockAPI.");
+    }
+}
+
+if (registrationForm) {
+    if (registrationForm.tagName === "FORM") {
+        registrationForm.addEventListener("submit", handleRegistration);
+    }
+
+    const submitBtn = registrationForm.querySelector('button, input[type="submit"], input[type="button"]');
+    if (submitBtn && (registrationForm.tagName !== "FORM" || submitBtn.type === "button")) {
+        submitBtn.addEventListener("click", handleRegistration);
+    }
 }
 
 // Save updated cart to MockAPI
