@@ -1,5 +1,5 @@
 // API URL
-const API_URL = "https://6b0c0bcc4c1437f1e514af33.mockapi.io/food";
+const API_URL = "https://6b0c0bcc4c1437f1e514af34.mockapi.io/food";
 
 // HTML Elements
 const itemForm = document.getElementById("itemForm");
@@ -12,12 +12,10 @@ const saveButton = document.getElementById("saveButton");
 const cancelButton = document.getElementById("cancelButton");
 const loadingMessage = document.getElementById("loadingMessage");
 
-// Current Editing ID & Existing Image
 let editingId = null;
 let oldImage = "";
 
-// Convert selected image file to Base64 string
-// Resize and compress image file to a small Base64 JPEG so MockAPI accepts it
+// Resize image before converting to Base64
 function readImage(file) {
     return new Promise(function (resolve, reject) {
         const reader = new FileReader();
@@ -28,7 +26,11 @@ function readImage(file) {
             img.onload = function () {
                 const canvas = document.createElement("canvas");
                 const maxWidth = 150;
-                const scale = Math.min(1, maxWidth / (img.width || maxWidth));
+                let scale = 1;
+
+                if (img.width > maxWidth) {
+                    scale = maxWidth / img.width;
+                }
 
                 canvas.width = img.width * scale;
                 canvas.height = img.height * scale;
@@ -54,8 +56,7 @@ function readImage(file) {
     });
 }
 
-
-// 1. READ - Get Items from API
+// Get items from API
 async function getItems() {
     loadingMessage.style.display = "block";
 
@@ -74,7 +75,7 @@ async function getItems() {
     }
 }
 
-// Display Items in Table
+// Display items in table
 function displayItems(items) {
     itemsTable.innerHTML = "";
     loadingMessage.style.display = "none";
@@ -127,7 +128,7 @@ function displayItems(items) {
     });
 }
 
-// 2. CREATE / 3. UPDATE
+// Add or update item
 itemForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -137,7 +138,7 @@ itemForm.addEventListener("submit", async function (event) {
 
     if (
         !nameValue ||
-        !Number.isFinite(priceValue) ||
+        isNaN(priceValue) ||
         priceValue < 0 ||
         (editingId === null && !imageFile)
     ) {
@@ -146,7 +147,10 @@ itemForm.addEventListener("submit", async function (event) {
     }
 
     try {
-        const imageData = imageFile ? await readImage(imageFile) : oldImage;
+        let imageData = oldImage;
+        if (imageFile) {
+            imageData = await readImage(imageFile);
+        }
 
         const itemData = {
             name: nameValue,
@@ -157,7 +161,6 @@ itemForm.addEventListener("submit", async function (event) {
         let response;
 
         if (editingId === null) {
-            // CREATE - POST
             response = await fetch(API_URL, {
                 method: "POST",
                 headers: {
@@ -166,7 +169,6 @@ itemForm.addEventListener("submit", async function (event) {
                 body: JSON.stringify(itemData)
             });
         } else {
-            // UPDATE - PUT
             response = await fetch(API_URL + "/" + editingId, {
                 method: "PUT",
                 headers: {
@@ -188,14 +190,12 @@ itemForm.addEventListener("submit", async function (event) {
     }
 });
 
-// Edit Item
+// Fill form to edit item
 function editItem(item) {
     editingId = item.id;
 
     itemName.value = item.name;
     itemPrice.value = item.pricing;
-
-    // Keep old image if no new file is chosen
     oldImage = item.image;
     itemImage.value = "";
 
@@ -209,7 +209,7 @@ function editItem(item) {
     });
 }
 
-// 4. DELETE
+// Delete item
 async function deleteItem(id) {
     const confirmation = confirm("Are you sure you want to delete this item?");
 
@@ -233,7 +233,7 @@ async function deleteItem(id) {
     }
 }
 
-// Reset Form
+// Reset form
 function resetForm() {
     itemForm.reset();
     editingId = null;
@@ -243,8 +243,7 @@ function resetForm() {
     cancelButton.style.display = "none";
 }
 
-// Cancel Editing
 cancelButton.addEventListener("click", resetForm);
 
-// Load Data When Page Opens
+// Load items when page opens
 getItems();
