@@ -1,37 +1,48 @@
 const USERS_API_URL = "https://6b0c0bcc4c1437f1e514af33.mockapi.io/users";
 const STORAGE_USER_ID_KEY = "bugsShotUserId";
 
-const registrationForm = document.querySelector(".contactusform") || document.querySelector("form");
-let nameInput = null;
-let emailInput = null;
-let passwordInput = null;
-let phoneInput = null;
+const forms = document.querySelectorAll(".contactusform");
+const signInForm = forms[0] || null;
+const signUpForm = forms[1] || null;
+const signContainer = document.querySelector(".sign");
 
-if (registrationForm) {
-    nameInput = registrationForm.querySelector('input[type="text"]');
-    emailInput = registrationForm.querySelector('input[type="email"]');
-    passwordInput = registrationForm.querySelector('input[type="password"]');
-    phoneInput = registrationForm.querySelector('input[type="tel"], input[type="number"]');
+let signInEmail = null;
+let signInPassword = null;
+if (signInForm) {
+    signInEmail = signInForm.querySelector('input[type="email"]');
+    signInPassword = signInForm.querySelector('input[type="password"]');
 }
 
-const cartButton = document.getElementById("Navbarbutton");
+let signUpName = null;
+let signUpEmail = null;
+let signUpPassword = null;
+let signUpPhone = null;
+if (signUpForm) {
+    signUpName = signUpForm.querySelector('input[type="text"]');
+    signUpEmail = signUpForm.querySelector('input[type="email"]');
+    signUpPassword = signUpForm.querySelector('input[type="password"]');
+    signUpPhone = signUpForm.querySelector('input[type="tel"]');
+}
+
+const cartLink = document.getElementById("cart");
+const cartCountEl = document.getElementById("cartCount");
 const menuContainer = document.getElementById("all_items");
 
 let currentUser = null;
 
-// Status message under registration form
+// Status banner below the Sign in / Sign up section
 const authStatusBox = document.createElement("div");
 authStatusBox.style.textAlign = "center";
-authStatusBox.style.margin = "10px auto";
+authStatusBox.style.margin = "12px auto";
 authStatusBox.style.fontWeight = "bold";
 
-if (registrationForm) {
-    registrationForm.insertAdjacentElement("afterend", authStatusBox);
+if (signContainer) {
+    signContainer.insertAdjacentElement("afterend", authStatusBox);
 }
 
-// Update cart counter in navbar
+// Update navbar cart count
 function updateCartCount() {
-    if (!cartButton) {
+    if (!cartCountEl) {
         return;
     }
 
@@ -45,30 +56,27 @@ function updateCartCount() {
         totalItems += cart[i].quantity || 1;
     }
 
-    cartButton.innerHTML = '<span>Cart</span><img src="shopping-basket.svg" alt="Cart">' + totalItems;
+    cartCountEl.textContent = totalItems;
 }
 
-// Fill form and status banner with saved user data
+// Fill saved user info into UI
 function applyUserToUI(user) {
     currentUser = user;
 
     if (!user) {
-        if (nameInput) nameInput.value = "";
-        if (emailInput) emailInput.value = "";
-        if (passwordInput) passwordInput.value = "";
-        if (phoneInput) phoneInput.value = "";
         authStatusBox.innerHTML = "";
         updateCartCount();
         return;
     }
 
-    if (nameInput) nameInput.value = user.name || "";
-    if (emailInput) emailInput.value = user.email || "";
-    if (passwordInput) passwordInput.value = user.password || "";
-    if (phoneInput) phoneInput.value = user.phone || "";
+    if (signInEmail) signInEmail.value = user.email || "";
+    if (signUpName) signUpName.value = user.name || "";
+    if (signUpEmail) signUpEmail.value = user.email || "";
+    if (signUpPassword) signUpPassword.value = user.password || "";
+    if (signUpPhone) signUpPhone.value = user.phone || "";
 
     authStatusBox.innerHTML =
-        '<span>Saved account: ' + user.name + ' (' + user.email + ')</span>' +
+        '<span>Logged in as: ' + user.name + ' (' + user.email + ')</span>' +
         '<button type="button" id="logoutUserBtn" style="margin-left:10px; padding:4px 10px; cursor:pointer;">Logout</button>';
 
     const logoutBtn = document.getElementById("logoutUserBtn");
@@ -76,9 +84,8 @@ function applyUserToUI(user) {
         logoutBtn.addEventListener("click", function () {
             localStorage.removeItem(STORAGE_USER_ID_KEY);
             currentUser = null;
-            if (registrationForm && registrationForm.tagName === "FORM") {
-                registrationForm.reset();
-            }
+            if (signInForm) signInForm.reset();
+            if (signUpForm) signUpForm.reset();
             applyUserToUI(null);
         });
     }
@@ -86,7 +93,7 @@ function applyUserToUI(user) {
     updateCartCount();
 }
 
-// Load saved user when page opens
+// Restore saved user when page loads
 async function restoreSavedUser() {
     const savedId = localStorage.getItem(STORAGE_USER_ID_KEY);
     if (!savedId) {
@@ -106,81 +113,108 @@ async function restoreSavedUser() {
     }
 }
 
-// Register new user or load existing user
-async function handleRegistration(event) {
-    event.preventDefault();
+// Sign in existing user
+if (signInForm) {
+    signInForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-    const name = nameInput ? nameInput.value.trim() : "";
-    const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
-    const password = passwordInput ? passwordInput.value.trim() : "";
-    const phone = phoneInput ? phoneInput.value.trim() : "";
+        const email = signInEmail ? signInEmail.value.trim().toLowerCase() : "";
+        const password = signInPassword ? signInPassword.value.trim() : "";
 
-    if (!name || !email || !password || !phone) {
-        alert("Please fill in all registration fields.");
-        return;
-    }
-
-    try {
-        const res = await fetch(USERS_API_URL);
-        if (!res.ok) {
-            throw new Error("Failed to check users");
-        }
-        const users = await res.json();
-
-        let existingUser = null;
-        for (let i = 0; i < users.length; i++) {
-            if ((users[i].email || "").toLowerCase() === email) {
-                existingUser = users[i];
-                break;
-            }
-        }
-
-        if (existingUser) {
-            if (existingUser.password !== password) {
-                alert("This email is already registered with a different password.");
-                return;
-            }
-            localStorage.setItem(STORAGE_USER_ID_KEY, existingUser.id);
-            applyUserToUI(existingUser);
-            alert("Welcome back, " + existingUser.name + "!");
+        if (!email || !password) {
+            alert("Please enter your email and password.");
             return;
         }
 
-        const createRes = await fetch(USERS_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                name: name,
-                email: email,
-                password: password,
-                phone: phone,
-                cart: []
-            })
-        });
+        try {
+            const res = await fetch(USERS_API_URL);
+            if (!res.ok) {
+                throw new Error("Failed to load users");
+            }
+            const users = await res.json();
 
-        if (!createRes.ok) {
-            throw new Error("Failed to register user");
+            let foundUser = null;
+            for (let i = 0; i < users.length; i++) {
+                if ((users[i].email || "").toLowerCase() === email) {
+                    foundUser = users[i];
+                    break;
+                }
+            }
+
+            if (!foundUser) {
+                alert("Account not found. Please sign up first.");
+                return;
+            }
+
+            if (foundUser.password !== password) {
+                alert("Incorrect password.");
+                return;
+            }
+
+            localStorage.setItem(STORAGE_USER_ID_KEY, foundUser.id);
+            applyUserToUI(foundUser);
+            alert("Welcome back, " + foundUser.name + "!");
+        } catch (error) {
+            console.log(error);
+            alert("Could not sign in. Check MockAPI.");
         }
-        const newUser = await createRes.json();
-
-        localStorage.setItem(STORAGE_USER_ID_KEY, newUser.id);
-        applyUserToUI(newUser);
-        alert("Registration saved!");
-    } catch (error) {
-        console.log(error);
-        alert("Could not save user data. Check MockAPI.");
-    }
+    });
 }
 
-if (registrationForm) {
-    if (registrationForm.tagName === "FORM") {
-        registrationForm.addEventListener("submit", handleRegistration);
-    }
+// Sign up new user
+if (signUpForm) {
+    signUpForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-    const submitBtn = registrationForm.querySelector('button, input[type="submit"], input[type="button"]');
-    if (submitBtn && (registrationForm.tagName !== "FORM" || submitBtn.type === "button")) {
-        submitBtn.addEventListener("click", handleRegistration);
-    }
+        const name = signUpName ? signUpName.value.trim() : "";
+        const email = signUpEmail ? signUpEmail.value.trim().toLowerCase() : "";
+        const password = signUpPassword ? signUpPassword.value.trim() : "";
+        const phone = signUpPhone ? signUpPhone.value.trim() : "";
+
+        if (!name || !email || !password || !phone) {
+            alert("Please fill in all sign up fields.");
+            return;
+        }
+
+        try {
+            const res = await fetch(USERS_API_URL);
+            if (!res.ok) {
+                throw new Error("Failed to check users");
+            }
+            const users = await res.json();
+
+            for (let i = 0; i < users.length; i++) {
+                if ((users[i].email || "").toLowerCase() === email) {
+                    alert("This email is already registered. Please use Sign in.");
+                    return;
+                }
+            }
+
+            const createRes = await fetch(USERS_API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: name,
+                    email: email,
+                    password: password,
+                    phone: phone,
+                    cart: []
+                })
+            });
+
+            if (!createRes.ok) {
+                throw new Error("Failed to create user");
+            }
+
+            const newUser = await createRes.json();
+            localStorage.setItem(STORAGE_USER_ID_KEY, newUser.id);
+            applyUserToUI(newUser);
+            alert("Account created and saved!");
+        } catch (error) {
+            console.log(error);
+            alert("Could not save user data. Check MockAPI.");
+        }
+    });
 }
 
 // Save updated cart to MockAPI
@@ -217,9 +251,9 @@ if (menuContainer) {
         }
 
         if (!currentUser) {
-            alert("Please submit the Registration form first so your cart saves to your account.");
-            if (registrationForm) {
-                registrationForm.scrollIntoView({ behavior: "smooth" });
+            alert("Please sign in or sign up first so your cart saves to your account.");
+            if (signContainer) {
+                signContainer.scrollIntoView({ behavior: "smooth" });
             }
             return;
         }
@@ -272,12 +306,12 @@ if (menuContainer) {
     });
 }
 
-// Show cart modal
+// Open user cart modal
 function openCartModal() {
     if (!currentUser) {
-        alert("Please register or log in first to view your saved cart.");
-        if (registrationForm) {
-            registrationForm.scrollIntoView({ behavior: "smooth" });
+        alert("Please sign in or sign up first to view your saved cart.");
+        if (signContainer) {
+            signContainer.scrollIntoView({ behavior: "smooth" });
         }
         return;
     }
@@ -366,8 +400,12 @@ function openCartModal() {
     });
 }
 
-if (cartButton && !cartButton.closest("a")) {
-    cartButton.addEventListener("click", openCartModal);
+// Show MockAPI cart modal when clicking navbar Cart link
+if (cartLink) {
+    cartLink.addEventListener("click", function (event) {
+        event.preventDefault();
+        openCartModal();
+    });
 }
 
 restoreSavedUser();
